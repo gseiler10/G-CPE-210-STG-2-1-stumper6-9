@@ -72,7 +72,6 @@ int main(int av, char **ac)
         str = cesar(ac[2], move);
         fprintf(fd, "%s", str);
     }
-    chmod("crypt", 00644);
     fclose(fd);
     return 0;
 }
