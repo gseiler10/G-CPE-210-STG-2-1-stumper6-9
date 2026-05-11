@@ -7,7 +7,7 @@
 
 #include "lib.h"
 
-char *readparse(char *fd, int move)
+char *readparse(char *fd, int move, FILE *fd2)
 {
     FILE *parsing = fopen(fd, "r");
     size_t cap = 100000;
@@ -16,15 +16,9 @@ char *readparse(char *fd, int move)
 
     if (!parsing)
         return NULL;
-    read = getline(&line, &cap, parsing);
-    if (read == -1) {
-        fclose(parsing);
-        return NULL;
+    while ((getline(&line, &cap, parsing)) != -1){
+        line = cesar(line, move);
+        fprintf(fd2, "%s", line);
     }
-    if (line == NULL) {
-        fclose(parsing);
-        return NULL;
-    }
-    line = cesar(line, move);
     return line;
 }

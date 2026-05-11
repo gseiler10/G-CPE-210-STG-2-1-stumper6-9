@@ -51,6 +51,7 @@ static void help(void)
     printf("Usage:\n");
     printf("\t./cesar -s string key\n");
     printf("\t./cesar -f filename key\n");
+    exit(0);
 }
 
 int main(int av, char **ac)
@@ -59,19 +60,18 @@ int main(int av, char **ac)
     int move;
     char *str;
 
-    if (av == 2 && strcmp(ac[1], "-h") == 0){
+    if (av == 2 && strcmp(ac[1], "-h") == 0)
         help();
-        return 0;
-    }
     if (av != 4)
         return 84;
     move = atoi(ac[3]);
     fd = fopen("crypt", "w");
     if (strcmp(ac[1], "-f") == 0)
-        str = readparse(ac[2], move);
-    if (strcmp(ac[1], "-s") == 0)
+        readparse(ac[2], move, fd);
+    if (strcmp(ac[1], "-s") == 0){
         str = cesar(ac[2], move);
-    fprintf(fd, "%s", str);
+        fprintf(fd, "%s", str);
+    }
     chmod("crypt", 00644);
     fclose(fd);
     return 0;

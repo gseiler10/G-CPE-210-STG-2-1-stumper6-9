@@ -15,6 +15,6 @@
     #include <sys/stat.h>
 
 char *cesar(char *str, int moves);
-char *readparse(char *fd, int move);
+char *readparse(char *fd, int move, FILE *fd2);
 
 #endif
