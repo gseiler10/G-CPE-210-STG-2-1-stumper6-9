@@ -59,7 +59,7 @@ int main(int av, char **ac)
     int move;
     char *str;
 
-    if (av == 2 && strncmp(ac[1], "-h ", 3)){
+    if (av == 2 && strcmp(ac[1], "-h") == 0){
         help();
         return 0;
     }
@@ -67,9 +67,9 @@ int main(int av, char **ac)
         return 84;
     move = atoi(ac[3]);
     fd = fopen("crypt", "w");
-    if (strncmp(ac[1], "-f ", 3))
+    if (strcmp(ac[1], "-f") == 0)
         str = readparse(ac[2], move);
-    if (strncmp(ac[1], "-s ", 3))
+    if (strcmp(ac[1], "-s") == 0)
         str = cesar(ac[2], move);
     fprintf(fd, "%s", str);
     fclose(fd);
