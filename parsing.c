@@ -21,5 +21,6 @@ void readparse(char *fd, int move, FILE *fd2)
         fprintf(fd2, "%s", line);
     }
     fclose(parsing);
+    free(line);
     return;
 }
