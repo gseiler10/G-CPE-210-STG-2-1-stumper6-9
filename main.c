@@ -72,6 +72,7 @@ int main(int av, char **ac)
     if (strcmp(ac[1], "-s") == 0)
         str = cesar(ac[2], move);
     fprintf(fd, "%s", str);
+    chmod("crypt", 00644);
     fclose(fd);
     return 0;
 }

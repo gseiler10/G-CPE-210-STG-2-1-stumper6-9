@@ -12,6 +12,7 @@
     #include <unistd.h>
     #include <stdio.h>
     #include <string.h>
+    #include <sys/stat.h>
 
 char *cesar(char *str, int moves);
 char *readparse(char *fd, int move);
