@@ -8,6 +8,7 @@
 #include <stdlib.h>
 #include <unistd.h>
 #include <stdio.h>
+#include <string.h>
 
 char pos(char letter, int move)
 {
@@ -50,11 +51,18 @@ char *cesar(char *str, int move)
 
 int main(int av, char **ac)
 {
+    FILE *fd;
     int move;
+    char *str;
 
     if (av != 4)
         return 84;
     move = atoi(ac[3]);
-    printf("%s\n", cesar(ac[2], move));
+    fd = fopen("crypt", "w");
+    if (strncmp(ac[1], "-f ", 3));
+    if (strncmp(ac[1], "-s ", 3))
+        str = cesar(ac[2], move);
+    fprintf(fd, "%s", str);
+    fclose(fd);
     return 0;
 }
