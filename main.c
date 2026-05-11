@@ -50,8 +50,11 @@ char *cesar(char *str, int move)
 
 int main(int av, char **ac)
 {
-    int move = atoi(ac[1]);
+    int move;
 
+    if (av != 4)
+        return 84;
+    move = atoi(ac[3]);
     printf("%s\n", cesar(ac[2], move));
     return 0;
 }
