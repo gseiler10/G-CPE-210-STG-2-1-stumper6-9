@@ -49,12 +49,23 @@ char *cesar(char *str, int move)
     return str;
 }
 
+static void help(void)
+{
+    printf("Usage:\n");
+    printf("\t./cesar -s string key\n");
+    printf("\t./cesar -f filename key\n");
+}
+
 int main(int av, char **ac)
 {
     FILE *fd;
     int move;
     char *str;
 
+    if (av == 2 && strncmp(ac[1], "-h ", 3)){
+        help();
+        return 0;
+    }
     if (av != 4)
         return 84;
     move = atoi(ac[3]);
