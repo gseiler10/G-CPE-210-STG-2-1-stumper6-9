@@ -5,10 +5,7 @@
 ** main
 */
 
-#include <stdlib.h>
-#include <unistd.h>
-#include <stdio.h>
-#include <string.h>
+#include "lib.h"
 
 char pos(char letter, int move)
 {
@@ -70,7 +67,8 @@ int main(int av, char **ac)
         return 84;
     move = atoi(ac[3]);
     fd = fopen("crypt", "w");
-    if (strncmp(ac[1], "-f ", 3));
+    if (strncmp(ac[1], "-f ", 3))
+        str = readparse(ac[2], move);
     if (strncmp(ac[1], "-s ", 3))
         str = cesar(ac[2], move);
     fprintf(fd, "%s", str);

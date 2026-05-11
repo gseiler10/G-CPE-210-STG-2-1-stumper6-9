@@ -9,7 +9,8 @@ CC = epiclang
 
 NAME = cesar
 
-SRC =	main.c
+SRC =	main.c \
+	parsing.c
 
 OBJ = $(SRC:.c=.o)
 

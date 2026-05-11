@@ -1,15 +1,23 @@
-#include <stdio.h>
+/*
+** EPITECH PROJECT, 2026
+** parse
+** File description:
+** parse
+*/
 
-char *readparse(FILE *fd, int move)
+#include "lib.h"
+
+char *readparse(char *fd, int move)
 {
-	FILE *parsing = fopen(fd, "r");
-	size_t cap = 32;
+    FILE *parsing = fopen(fd, "r");
+    size_t cap = 32;
+    char *line = NULL;
 
-	if (!parsing)
-		return 84;
-	getline(&line, &cap, file);
-	if (!line == NULL)
-		return 84;
-	line = cesar(line, move);
-	return line;
+    if (!parsing)
+        return NULL;
+    getline(&line, &cap, parsing);
+    if (line == NULL)
+        return NULL;
+    line = cesar(line, move);
+    return line;
 }
