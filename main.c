@@ -22,7 +22,7 @@ char pos(char letter, int move)
     return letter;
 }
 
-char minus(char letter, int move)
+char neg(char letter, int move)
 {
     int tmp = move;
 
@@ -38,12 +38,12 @@ char minus(char letter, int move)
 char *cesar(char *str, int move)
 {
     for (int p = 0; str[p] != '\0'; p++){
-        if (str[p] < 'A' && str[p] > 'Z' && str[p] < 'A' && str[p] > 'z')
-            p++;
+        if (str[p] < 'A' || str[p] > 'Z' && str[p] < 'A' || str[p] > 'z')
+            continue;
         if (move > 0)
             str[p] = pos(str[p], move);
         if (move < 0)
-            str[p] = minus(str[p], move);
+            str[p] = neg(str[p], move);
     }
     return str;
 }
