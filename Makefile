@@ -5,6 +5,8 @@
 ## Makefile
 ##
 
+CC = epiclang
+
 NAME = cesar
 
 SRC =	main.c
@@ -14,7 +16,7 @@ OBJ = $(SRC:.c=.o)
 all: $(NAME)
 
 $(NAME): $(OBJ)
-	epiclang -o $(NAME) $(OBJ)
+	epiclang -g -o $(NAME) $(OBJ)
 
 clean:
 	rm -f $(OBJ)
